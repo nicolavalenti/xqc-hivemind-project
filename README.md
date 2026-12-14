@@ -10,15 +10,38 @@ A Claude Code harness that runs the agent org chart xQc sketched on stream as **
 
 Every name below is the one he wrote on the chart. Unofficial fan build; not affiliated with xQc.
 
-## Start here (no coding needed)
+## Install: copy this into Claude Code or Codex
 
-**You need:**
+Paste this into **Claude Code** or **Codex** (the apps that can work on your computer, not the chat website). It installs everything for you.
 
-- a Windows PC or a Mac
-- a paid Claude plan. Pro ($20 a month) is enough to try it. A swarm uses a lot of your plan, so start with 1 game.
-- [Roblox Studio](https://create.roblox.com/) (free), if you want to play what it builds
+```
+Install Project Hivemind on this computer for me. I am new to this, so explain each step in one line and ask before you install anything.
+1. Make sure Git and Python 3 are installed (on Windows, Git for Windows). Install whatever is missing.
+2. Make sure Claude Code is installed (https://code.claude.com). Hivemind runs on Claude Code, even if you are Codex.
+3. Clone https://github.com/nicolavalenti/xqc-hivemind-project into my home folder.
+4. Install Rojo so I can open the games in Roblox Studio.
+5. Read the README and tell me exactly what to type to start it.
+```
 
-### 1. Install Claude Code
+Then start the swarm. In a terminal:
+
+```
+cd xqc-hivemind-project
+claude
+```
+
+Say yes when it asks if you trust the folder. You are now talking to **LAG**:
+
+| Type | What happens |
+|---|---|
+| `/hivemind just 1 game: an obby for 8 year olds` | LAG pitches the game and the swarm starts building. Drop "just 1 game" to cook all five |
+| `/checkin` | Check in with the boys: what each game built, what it cost, keep, pivot or kill |
+| `/showroom` | How to open each game in Roblox Studio and walk the showroom |
+
+You need a paid Claude plan; Pro ($20 a month) is enough to try it with 1 game. Stuck? Paste the error into Claude and ask how to fix it.
+
+<details>
+<summary>Don't have Claude Code or Codex yet?</summary>
 
 **Windows:** press Start, type `PowerShell`, open it, paste this and press Enter:
 
@@ -32,56 +55,9 @@ irm https://claude.ai/install.ps1 | iex
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-When it finishes, close the window and open a new one.
+Close the window, open a new one, type `claude`, log in with your Claude account, then paste the prompt above.
 
-### 2. Log in
-
-Type `claude` and press Enter. Your browser opens; log in with your Claude account.
-
-### 3. Let Claude set up the rest
-
-Paste this into Claude and press Enter:
-
-```
-Set up Project Hivemind for me. I am new to this, so explain each step in one line and ask before you install anything. Check that Git and Python 3 are installed and install whatever is missing. Clone https://github.com/nicolavalenti/xqc-hivemind-project into my home folder. Install Rojo so I can open the games in Roblox Studio. When everything is ready, tell me the exact commands to start Hivemind.
-```
-
-Say yes when it asks to install things. On Windows it will install Git for Windows; Hivemind needs it.
-
-### 4. Start the swarm
-
-Type `/exit`, then:
-
-```
-cd xqc-hivemind-project
-claude
-```
-
-When Claude asks if you trust this folder, choose yes. You are now talking to **LAG**. Type:
-
-```
-/hivemind just 1 game: an obby for 8 year olds
-```
-
-Swap in any idea. Leave out "just 1 game" to cook all five at once.
-
-### 5. Check in with the boys
-
-```
-/checkin
-```
-
-LAG shows what every game has built, what it cost so far, and whether to keep it, pivot or kill it. You decide.
-
-### 6. Play it
-
-```
-/showroom
-```
-
-It tells you how to open each game in Roblox Studio and walk the showroom: one room per studio, with a miniature of what it built.
-
-**Stuck?** Paste the error into Claude and ask "what does this mean and how do I fix it". It will walk you through it.
+</details>
 
 ## The chart
 
