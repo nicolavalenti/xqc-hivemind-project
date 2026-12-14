@@ -8,8 +8,7 @@
       "Edit(games/**)",
       "Write(games/**)",
       "Edit(hivemind/power.json)",
-      "Bash(python3 scripts/spend.py:*)",
-      "Bash(python3 scripts/new_game.py:*)",
+      "Bash(sh scripts/py.sh:*)",
       "WebSearch",
       "WebFetch"
     ]
@@ -19,21 +18,31 @@
       {
         "matcher": "Agent|Task",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/gate.py\"" }
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/py.sh\" gate.py",
+            "onFailure": "block"
+          }
         ]
       }
     ],
     "SubagentStop": [
       {
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/ledger.py\"" }
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/py.sh\" ledger.py"
+          }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/ledger.py\"" }
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/py.sh\" ledger.py"
+          }
         ]
       }
     ]

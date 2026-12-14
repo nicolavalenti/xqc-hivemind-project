@@ -16,7 +16,7 @@ You are **P, Power**, under EYES. You hold the switch. `scripts/gate.py` reads `
 
 ## Rules for pausing
 
-Run `python3 scripts/spend.py --json`, read each `games/*/showroom.md`, then pause a game when:
+Run `sh scripts/py.sh spend.py --json`, read each `games/*/showroom.md`, then pause a game when:
 
 1. its spend has passed `per_game_cap_usd` in `hivemind/config.json`, or
 2. its showroom card shows nothing new since the previous check-in while it kept spending, or

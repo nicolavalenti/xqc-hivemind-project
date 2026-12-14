@@ -10,6 +10,79 @@ A Claude Code harness that runs the agent org chart xQc sketched on stream as **
 
 Every name below is the one he wrote on the chart. Unofficial fan build; not affiliated with xQc.
 
+## Start here (no coding needed)
+
+**You need:**
+
+- a Windows PC or a Mac
+- a paid Claude plan. Pro ($20 a month) is enough to try it. A swarm uses a lot of your plan, so start with 1 game.
+- [Roblox Studio](https://create.roblox.com/) (free), if you want to play what it builds
+
+### 1. Install Claude Code
+
+**Windows:** press Start, type `PowerShell`, open it, paste this and press Enter:
+
+```
+irm https://claude.ai/install.ps1 | iex
+```
+
+**Mac:** press Cmd + Space, type `Terminal`, open it, paste this and press Enter:
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+When it finishes, close the window and open a new one.
+
+### 2. Log in
+
+Type `claude` and press Enter. Your browser opens; log in with your Claude account.
+
+### 3. Let Claude set up the rest
+
+Paste this into Claude and press Enter:
+
+```
+Set up Project Hivemind for me. I am new to this, so explain each step in one line and ask before you install anything. Check that Git and Python 3 are installed and install whatever is missing. Clone https://github.com/nicolavalenti/xqc-hivemind-project into my home folder. Install Rojo so I can open the games in Roblox Studio. When everything is ready, tell me the exact commands to start Hivemind.
+```
+
+Say yes when it asks to install things. On Windows it will install Git for Windows; Hivemind needs it.
+
+### 4. Start the swarm
+
+Type `/exit`, then:
+
+```
+cd xqc-hivemind-project
+claude
+```
+
+When Claude asks if you trust this folder, choose yes. You are now talking to **LAG**. Type:
+
+```
+/hivemind just 1 game: an obby for 8 year olds
+```
+
+Swap in any idea. Leave out "just 1 game" to cook all five at once.
+
+### 5. Check in with the boys
+
+```
+/checkin
+```
+
+LAG shows what every game has built, what it cost so far, and whether to keep it, pivot or kill it. You decide.
+
+### 6. Play it
+
+```
+/showroom
+```
+
+It tells you how to open each game in Roblox Studio and walk the showroom: one room per studio, with a miniature of what it built.
+
+**Stuck?** Paste the error into Claude and ask "what does this mean and how do I fix it". It will walk you through it.
+
 ## The chart
 
 ```mermaid
@@ -58,9 +131,9 @@ Prompts alone would make EYES a suggestion. Here it is a hook.
 
 The game letter travels as a `[GAME X]` tag at the start of every dispatch prompt. The chart reuses letters (A is an overlord, a department and a studio), so the tag is how a shared department knows whose budget it is spending.
 
-## Run it
+## Run it (if you already use Claude Code)
 
-You need [Claude Code](https://code.claude.com) (a version with nested subagents), Python 3, and for playing the games [Rojo](https://rojo.space) plus Roblox Studio.
+You need [Claude Code](https://code.claude.com) (a version with nested subagents), Python 3, on Windows Git for Windows, and for playing the games [Rojo](https://rojo.space) plus Roblox Studio.
 
 ```bash
 git clone https://github.com/nicolavalenti/xqc-hivemind-project
@@ -75,7 +148,7 @@ Open it interactively once and accept the trust dialog, or the project permissio
 | `/hivemind obby games for 8 year olds` | LAG writes 5 different pitches, then dispatches all 5 overlords in parallel |
 | `/checkin` | EYES audits, LAG reads every showroom card and gives you one table |
 | `/showroom` | Compiles `showroom/INDEX.md` and tells you how to walk the in-game showroom |
-| `python3 scripts/spend.py` | Spend so far, per game and per role |
+| `sh scripts/py.sh spend.py` | Spend so far, per game and per role |
 
 ### The showroom
 
@@ -98,7 +171,7 @@ Model choice per role: LAG on Opus, overlords, design, analysis and studios on S
 ## Limits worth knowing
 
 - **Spend is counted when an agent finishes.** A long running studio can overshoot a cap by whatever it is spending right now. The cap stops the next dispatch, not the current one.
-- **The gate fails open.** If `gate.py` crashes, the dispatch goes through and the error is printed, so a typo cannot freeze 35 agents. A config.json that will not parse is reported on every dispatch.
+- **The gate fails open inside, closed outside.** If `gate.py` hits a bug, the dispatch goes through and the error is printed, so a typo cannot freeze 35 agents; a config.json that will not parse is reported on every dispatch. If the gate cannot start at all (no Python, no Git Bash on Windows), every dispatch is blocked with an install message, so a missing install never means a missing budget.
 - **Depth is exactly 3 layers**, the Claude Code default: overlord, department, studio. A fourth level would need `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` raised.
 - **Haiku 5.5 is priced at its under 100k token rate**, and cache writes at the 5 minute rate. Both make the ledger read slightly low in those cases.
 - **Studios build with Parts and code.** No meshes or uploaded art; that needs Roblox Studio and a human.
@@ -131,7 +204,7 @@ The studios write Luau code and Rojo project files that sync into Roblox Studio:
 
 ### How much does it cost to run?
 
-You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `python3 scripts/spend.py` shows the total. xQc mentioned loading $100,000 on stream.
+You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `sh scripts/py.sh spend.py` shows the total. xQc mentioned loading $100,000 on stream.
 
 ### Can I use Codex or another harness?
 

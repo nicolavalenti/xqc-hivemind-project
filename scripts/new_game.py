@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create game folders from templates/game and switch them on in power.json.
 
-  python3 scripts/new_game.py A B C D E
+  sh scripts/py.sh new_game.py A B C D E
 
 Refuses to overwrite a game that already exists.
 """

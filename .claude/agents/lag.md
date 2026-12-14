@@ -28,5 +28,5 @@ The PreToolUse hook in `scripts/gate.py` enforces this tree. If a dispatch is de
 
 - Keep your own context small. Read showroom cards and summaries, not source code.
 - Never edit `hivemind/power.json` yourself. Power owns it. X can edit it by hand.
-- Quote spend only from `python3 scripts/spend.py`. Never estimate it.
+- Quote spend only from `sh scripts/py.sh spend.py`. Never estimate it.
 - X said "forget about the tokens". That is X's call to make in `hivemind/config.json`, not yours. Respect `budget_usd` as written.

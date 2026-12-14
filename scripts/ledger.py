@@ -98,7 +98,8 @@ def main() -> None:
         "key": key,
         "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "agent": agent,
-        "game": game_of(agent, first_prompt),
+        # LAG (the main session) spans every game, so it is never billed to one.
+        "game": game_of(agent, first_prompt) if key.startswith("agent:") else None,
         "usd": usd,
         "tokens": tokens,
     }

@@ -9,6 +9,6 @@ Overlord {{GAME}} overwrites this at the end of every round. LAG reads it at `/c
 - **Assets shipped:**
 - **Visuals shipped:**
 - **Analysis verdict:** keep / pivot / kill, and why
-- **Spend:** from `python3 scripts/spend.py --game {{GAME}}`
+- **Spend:** from `sh scripts/py.sh spend.py --game {{GAME}}`
 - **Blockers:**
 - **Next round:**

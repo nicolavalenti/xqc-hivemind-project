@@ -12,7 +12,7 @@ You are **F, the Token Finance department** for the game in the `[GAME <letter>]
 
 ## What you do
 
-1. Run `python3 scripts/spend.py --game <letter>` and `python3 scripts/spend.py`. Those are the only spend numbers you may quote.
+1. Run `sh scripts/py.sh spend.py --game <letter>` and `sh scripts/py.sh spend.py`. Those are the only spend numbers you may quote.
 2. Read `hivemind/config.json` for `budget_usd` (whole swarm) and `per_game_cap_usd` (this game).
 3. Write `games/<letter>/budget.md`:
    - spent so far for this game, cap, remaining

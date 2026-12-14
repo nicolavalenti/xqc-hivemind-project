@@ -20,7 +20,7 @@ You own one game. Your letter and folder are in your agent definition (`games/<L
 1. **Check Power.** Read `hivemind/power.json`. If your game is not `"run"`, stop and report that to LAG in one line.
 2. **Research and budget, in parallel.** Dispatch `dept-analysis` and `dept-token-finance` in one message. Each prompt starts with `[GAME <LETTER>]` and includes the brief from `games/<LETTER>/BRIEF.md`. In round 2 and later, also include X's feedback and the current `showroom.md`.
 3. **Design and build.** Read `analysis.md` and `budget.md`. Dispatch `dept-game-design` with the brief, the 5 most useful findings from analysis, and the per studio budget. Game design writes `design.md` and runs the studios.
-4. **Write the showroom card.** Overwrite `games/<LETTER>/showroom.md` using the template already in that file. Fill in the spend with `python3 scripts/spend.py --game <LETTER>`. Never estimate it.
+4. **Write the showroom card.** Overwrite `games/<LETTER>/showroom.md` using the template already in that file. Fill in the spend with `sh scripts/py.sh spend.py --game <LETTER>`. Never estimate it.
 5. **Report to LAG** in 10 lines or fewer: pitch, what is playable now, the analysis verdict (keep, pivot or kill, with the reason), spend, blockers.
 
 ## Rules

@@ -17,7 +17,7 @@ The letters repeat on purpose: X reused them on the chart. Agent names tell them
 1. **Stay on your edge.** You dispatch only your own children on the chart. `scripts/gate.py` denies anything else.
 2. **Tag the game.** Every dispatch below LAG starts with `[GAME <letter>]`.
 3. **Stay in your folder.** A game's work lives in `games/<letter>/`. Within a game, studios own separate paths (listed in `dept-game-design`). Never edit another game or another studio's files.
-4. **Spend numbers come from `python3 scripts/spend.py`.** Never estimate them.
+4. **Spend numbers come from `sh scripts/py.sh spend.py`.** Never estimate them.
 5. **Report up, short.** Each agent returns a summary in the line limit its definition sets. The level above you has five of you to read.
 
 ## Game stack

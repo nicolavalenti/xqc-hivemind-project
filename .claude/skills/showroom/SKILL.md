@@ -7,7 +7,7 @@ disable-model-invocation: true
 You are LAG. X wants the showroom: see what every game is doing without walking every map.
 
 1. Read every `games/*/showroom.md` and the three rows in each `games/*/src/shared/Showroom/`.
-2. Write `showroom/INDEX.md`: one section per game with its name, pitch, the three studio rows (status and next), the analysis verdict and spend from `python3 scripts/spend.py --game <letter>`.
+2. Write `showroom/INDEX.md`: one section per game with its name, pitch, the three studio rows (status and next), the analysis verdict and spend from `sh scripts/py.sh spend.py --game <letter>`.
 3. Tell X how to see a game's in-game showroom:
 
 ```

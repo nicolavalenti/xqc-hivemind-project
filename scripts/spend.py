@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """What the swarm has spent, from hivemind/ledger.jsonl.
 
-  python3 scripts/spend.py                  human summary
-  python3 scripts/spend.py --game A         one game
-  python3 scripts/spend.py --json           machine readable
-  python3 scripts/spend.py --append-checkin record a check-in for burn rate
+  sh scripts/py.sh spend.py                  human summary
+  sh scripts/py.sh spend.py --game A         one game
+  sh scripts/py.sh spend.py --json           machine readable
+  sh scripts/py.sh spend.py --append-checkin record a check-in for burn rate
 
 Prices are API list prices from hivemind/config.json. On a subscription plan
 you are not billed per token; read the figure as "what this would cost on the
