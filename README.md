@@ -182,9 +182,9 @@ The studios write Luau code and Rojo project files that sync into Roblox Studio:
 
 You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `sh scripts/py.sh spend.py` shows the total. xQc mentioned loading $100,000 on stream.
 
-### Can I use Codex or another harness?
+### Can I use Codex instead of Claude Code?
 
-The agent definitions are Claude Code subagents and the enforcement uses Claude Code hooks. The prompts in `.claude/agents/` are plain markdown and port to other harnesses, but the gate and ledger would need that harness's hook system.
+Codex can install it for you: paste the install prompt into Codex and it sets everything up, Claude Code included. The swarm itself runs on Claude Code, because the agents are Claude Code subagents and EYES is enforced with Claude Code hooks. The prompts in `.claude/agents/` are plain markdown and port to other harnesses, but the gate and ledger would need that harness's hook system.
 
 ### Is this affiliated with xQc?
 
@@ -207,6 +207,7 @@ scripts/
   ledger.py              SubagentStop + Stop: prices each finished agent
   spend.py               spend report
   new_game.py            scaffold games/<letter> from the template
+  py.sh                  finds python3, python or py (Windows safe)
 templates/game/          Rojo project + showroom, copied per game
 assets/                  social preview image and its HTML source
 games/                   the swarm's output                (gitignored)
