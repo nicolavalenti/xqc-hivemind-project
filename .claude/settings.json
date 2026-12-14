@@ -1,0 +1,41 @@
+{
+  "agent": "lag",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "3"
+  },
+  "permissions": {
+    "allow": [
+      "Edit(games/**)",
+      "Write(games/**)",
+      "Edit(hivemind/power.json)",
+      "Bash(python3 scripts/spend.py:*)",
+      "Bash(python3 scripts/new_game.py:*)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/gate.py\"" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/ledger.py\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/ledger.py\"" }
+        ]
+      }
+    ]
+  }
+}

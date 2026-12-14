@@ -1,0 +1,16 @@
+# Swarm output and bookkeeping: each run is yours, not the template's
+games/*
+!games/.gitkeep
+showroom/*
+!showroom/.gitkeep
+hivemind/ledger.jsonl
+hivemind/checkins.jsonl
+
+# Roblox builds
+*.rbxl
+*.rbxlx
+*.rbxm
+
+__pycache__/
+.DS_Store
+.claude/settings.local.json
