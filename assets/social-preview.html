@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Hivemind social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kalam:wght@400;700&display=block" rel="stylesheet">
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  :root {
+    --ink: oklch(0.18 0 0);
+    --marker-red: oklch(0.55 0.21 27);
+    --chrome: oklch(0.2 0.005 260);
+    --chrome-text: oklch(0.93 0 0);
+    --board: oklch(0.995 0 0);
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: var(--chrome); }
+
+  /* The photo viewer bar from his screenshot: the wink people recognise. */
+  .chrome {
+    height: 44px; display: flex; align-items: center; justify-content: center;
+    color: var(--chrome-text); font: 500 17px/1 -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.02em;
+  }
+  .board {
+    position: absolute; top: 44px; left: 18px; right: 18px; bottom: 0;
+    background: var(--board);
+  }
+  .title {
+    position: absolute; left: 56px; top: 70px; width: 440px;
+  }
+  .title h1 {
+    font: 400 82px/0.9 "Archivo Black", sans-serif; color: var(--ink);
+    letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .title .sub {
+    margin-top: 26px; font: 700 40px/1.05 "Kalam", cursive; color: var(--marker-red);
+  }
+  .title .facts {
+    margin-top: 30px; font: 400 25px/1.4 "Kalam", cursive; color: var(--ink);
+  }
+  .repo {
+    position: absolute; left: 56px; bottom: 30px;
+    font: 400 22px/1 "Archivo Black", sans-serif; color: var(--ink); letter-spacing: 0;
+  }
+  svg { position: absolute; inset: 44px 18px 0 18px; width: 1244px; height: 596px; }
+  .lbl { font-family: "Kalam", cursive; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="chrome">PROJECT HIVEMIND.png</div>
+  <div class="board"></div>
+  <div class="title">
+    <h1>PROJECT HIVEMIND</h1>
+    <p class="sub">xQc's agent swarm. Now it runs.</p>
+    <p class="facts">5 Roblox games at once<br>35 Claude Code agents<br>EYES holds the power and the money</p>
+  </div>
+  <div class="repo">github.com/nicolavalenti/xqc-hivemind-project</div>
+  <svg id="c" viewBox="0 0 1244 596"></svg>
+<script>
+document.fonts.ready.then(() => {
+  const svg = document.getElementById('c');
+  const rc = rough.svg(svg);
+  const ink = '#1d1d1d', red = getComputedStyle(document.documentElement).getPropertyValue('--marker-red');
+  let seed = 7;
+  const o = (extra = {}) => ({ stroke: ink, strokeWidth: 3.2, roughness: 1.6, bowing: 1.2, seed: seed++, ...extra });
+  const add = n => svg.appendChild(n);
+  const text = (x, y, s, size, color = ink, anchor = 'middle') => {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('text-anchor', anchor);
+    t.setAttribute('class', 'lbl'); t.setAttribute('font-size', size); t.setAttribute('fill', color);
+    t.textContent = s; add(t);
+  };
+  const node = (x, y, w, h, label, size, fill) => {
+    add(rc.ellipse(x, y, w, h, o(fill ? { fill, fillStyle: 'solid' } : {})));
+    text(x, y + size * 0.36, label, size, fill === '#2f3fbf' ? '#ffffff' : ink);
+  };
+  const line = (x1, y1, x2, y2) => add(rc.line(x1, y1, x2, y2, o({ strokeWidth: 2.6 })));
+
+  // row labels, red marker like his
+  const LX = 676, DX = 60, RS = 28;
+  text(LX, 60, 'owner [', RS, red, 'end');
+  text(LX, 168, 'coordinator [', RS, red, 'end');
+  text(LX, 292, 'overlords [', RS, red, 'end');
+  text(LX, 412, 'dept. [', RS, red, 'end');
+  text(LX, 530, 'studios [', RS, red, 'end');
+
+  // X and LAG
+  line(790 + DX, 82, 790 + DX, 122);
+  node(790 + DX, 52, 74, 58, 'X', 36);
+  node(790 + DX, 158, 104, 74, 'LAG', 30);
+
+  // EYES box with P and M
+  line(842 + DX, 158, 1055, 158);
+  add(rc.rectangle(1055, 118, 170, 84, o()));
+  text(1140, 174, 'EYES', 44);
+  line(1110, 202, 1095, 252);
+  line(1170, 202, 1190, 252);
+  node(1095, 284, 66, 58, 'P', 30);
+  node(1190, 284, 66, 58, 'M', 30);
+  text(1095, 342, 'power', 22);
+  text(1190, 342, 'money', 22);
+
+  // overlords A to E, his colours
+  const lords = [['A', '#f2d00f'], ['B', '#f08a24'], ['C', '#3aa845'], ['D', '#2f3fbf'], ['E', '#f4a6c0']];
+  lords.forEach(([l, c], i) => {
+    const x = 690 + DX + i * 62;
+    line(790 + DX, 195, x, 254);
+    node(x, 282, 56, 54, l, 28, c);
+  });
+  text(876 + DX, 340, '"', 30); text(938 + DX, 340, '"', 30);
+
+  // departments under A
+  const A0 = 690 + DX, SP = 116;
+  line(A0, 309, A0, 382);
+  [['G', 0], ['F', 1], ['A', 2]].forEach(([l, i]) => node(A0 + i * SP, 406, 62, 56, l, 28));
+  text(A0, 460, 'game design', 17); text(A0 + SP, 460, 'token finance', 17); text(A0 + 2 * SP, 460, 'analysis', 18);
+
+  // studios under G
+  [['F', 0], ['A', 1], ['V', 2]].forEach(([l, i]) => { line(A0, 466, A0 + i * SP, 496); node(A0 + i * SP, 524, 62, 56, l, 28); });
+  text(A0, 578, 'functionality', 18); text(A0 + SP, 578, 'assets', 18); text(A0 + 2 * SP, 578, 'visuals', 18);
+
+  document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

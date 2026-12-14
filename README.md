@@ -1,5 +1,7 @@
 # xQc Hivemind Project
 
+![Project Hivemind: xQc's agent org chart with X, LAG, EYES, overlords A to E, departments and studios, now runnable in Claude Code](assets/social-preview.png)
+
 A Claude Code harness that runs the agent org chart xQc sketched on stream as **Project Hivemind**: one human, one coordinator, five games built in parallel by a swarm of agents, with an auditor holding the power and the money.
 
 > "Instead of making one game with one type of thing, we cook five or 10 games at once. And every once in a while, we check in with what I call studios."
@@ -102,6 +104,43 @@ Model choice per role: LAG on Opus, overlords, design, analysis and studios on S
 - **Studios build with Parts and code.** No meshes or uploaded art; that needs Roblox Studio and a human.
 - **More than 5 games:** copy `overlord-e.md` to `overlord-f.md`, change the letter and color, add `"F"` to `games` in the config. The gate accepts A to J, because he said "five or 10".
 
+## Reuse the pattern for anything
+
+Nothing in the harness is Roblox specific except the studios. The pattern underneath is general:
+
+- **An orchestrator tree on nested subagents.** Claude Code lets a subagent spawn its own subagents, three layers deep by default. `lag` → `overlord-*` → `dept-*` → `studio-*` uses all three.
+- **An auditor outside the tree.** EYES takes no orders from the tree it watches. Its decisions live in a file that a hook enforces, so an agent cannot talk its way past them.
+- **Hook enforced org structure.** `gate.py` is about 100 lines and works for any tree: edit the `TREE` dict.
+- **Per agent cost tracking.** `ledger.py` prices every finished subagent from its own transcript, so you see spend per role and per workstream.
+
+Swap the three studios for `frontend`, `backend` and `tests`, or `research`, `draft` and `edit`, and you have a parallel swarm for software or content with the same budget and kill switch.
+
+## FAQ
+
+### What is xQc's Project Hivemind?
+
+An org chart xQc drew on stream for running AI coding agents as a swarm. Instead of building one Roblox game, he wanted 5 or 10 games built at once by teams of agents, with him checking in on "studios" every once in a while. This repo turns that chart into a working Claude Code setup.
+
+### What do X, LAG, EYES, P and M mean on the chart?
+
+X is the owner (him, the human). LAG is the coordinator that splits work across the games. EYES is a separate box beside LAG that watches the swarm, with P for Power and M for Money under it. The overlords A to E each run one game. Under each overlord: G (game design), F (token finance), A (analysis). Under game design: F (functionality), A (assets), V (visuals).
+
+### Does it actually build Roblox games?
+
+The studios write Luau code and Rojo project files that sync into Roblox Studio: server gameplay code, a map built from Parts, client UI, and a showroom with a room per studio. They do not make meshes or upload art. How good the games are depends on the brief and the budget.
+
+### How much does it cost to run?
+
+You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `python3 scripts/spend.py` shows the total. xQc mentioned loading $100,000 on stream.
+
+### Can I use Codex or another harness?
+
+The agent definitions are Claude Code subagents and the enforcement uses Claude Code hooks. The prompts in `.claude/agents/` are plain markdown and port to other harnesses, but the gate and ledger would need that harness's hook system.
+
+### Is this affiliated with xQc?
+
+No. It is a fan build of a chart he showed on stream. The names are his; the code is MIT.
+
 ## Layout
 
 ```
@@ -120,6 +159,7 @@ scripts/
   spend.py               spend report
   new_game.py            scaffold games/<letter> from the template
 templates/game/          Rojo project + showroom, copied per game
+assets/                  social preview image and its HTML source
 games/                   the swarm's output                (gitignored)
 ```
 
