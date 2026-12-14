@@ -138,7 +138,7 @@ Connect from the Rojo plugin in Studio and press Play.
 
 ## Budget
 
-`hivemind/config.json` ships with `budget_usd: 100` and `per_game_cap_usd: 20`. xQc said on stream he loaded **$100,000** ("Forget about the tokens... We are going to be token burning it. The swarm will not rest."). That figure comes from auto captions, so treat it as approximate. Set your own number.
+`hivemind/config.json` ships with `budget_usd: 100` and `per_game_cap_usd: 20`. xQc loaded **$100,000** of Claude credits for his swarm ([clip](https://www.youtube.com/shorts/YkvXDtTE_8U)): "Forget about the tokens... We are going to be token burning it. The swarm will not rest." Set your own number.
 
 Prices are API list prices (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2), checked 14 Dec 2026. On a subscription plan you are not billed per token; read the ledger as "what this would cost on the API", which still works for comparing games.
 
@@ -180,7 +180,7 @@ The studios write Luau code and Rojo project files that sync into Roblox Studio:
 
 ### How much does it cost to run?
 
-You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `sh scripts/py.sh spend.py` shows the total. xQc mentioned loading $100,000 on stream.
+You set it. The default cap is $100 for the whole swarm and $20 per game, enforced by a hook. Every finished agent is priced from its transcript at API list prices, and `sh scripts/py.sh spend.py` shows the total. xQc loaded $100,000 of Claude credits for his.
 
 ### Can I use Codex instead of Claude Code?
 
